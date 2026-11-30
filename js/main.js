@@ -14,9 +14,16 @@ function clearBorders() {
   passwordInput.style.borderColor = '';
 }
 
+function openModal() {
+  clearBorders();
+  modalAuth.classList.add('is-open');
+  if (window.disableScroll) window.disableScroll();
+}
+
 function closeModal() {
   modalAuth.classList.remove('is-open');
   clearBorders();
+  if (window.enableScroll) window.enableScroll();
 }
 
 function authorized() {
@@ -56,10 +63,6 @@ function logIn(event) {
   authorized();
 }
 
-function openModal() {
-  modalAuth.classList.add('is-open');
-}
-
 function clearLoginBorder() {
   loginInput.style.borderColor = '';
 }
@@ -68,8 +71,15 @@ function clearPasswordBorder() {
   passwordInput.style.borderColor = '';
 }
 
+function clickOutsideModal(event) {
+  if (event.target.classList.contains('is-open')) {
+    closeModal();
+  }
+}
+
 buttonAuth.addEventListener('click', openModal);
 closeAuth.addEventListener('click', closeModal);
+modalAuth.addEventListener('click', clickOutsideModal);
 logInForm.addEventListener('submit', logIn);
 buttonOut.addEventListener('click', notAuthorized);
 
